@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Ferry Bell — an escape room</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage" aria-label="The Last Ferry Bell escape room game">
+    <header id="hud">
+      <div>
+        <p class="eyebrow">ONE ROOM · THREE LOCKS · FIRST LIGHT</p>
+        <h1>The Last Ferry Bell</h1>
+      </div>
+      <div id="objective" role="status">The tide has sealed the ticket office. Find a way out before the ferry bell rings.</div>
+      <div id="clock" aria-label="Elapsed time">00:00</div>
+    </header>
+
+    <section id="room" aria-label="A flooded ferry ticket office">
+      <svg id="scene" viewBox="0 0 1280 620" role="img" aria-label="Ticket office with a symbol drawer, keypad safe, departure board and padlocked door">
+        <defs>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#294653"/><stop offset=".62" stop-color="#18313d"/><stop offset="1" stop-color="#10232d"/>
+          </linearGradient>
+          <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6c177"/><stop offset=".55" stop-color="#e8876b"/><stop offset="1" stop-color="#315f6d"/>
+          </linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7a4a2b"/><stop offset="1" stop-color="#4b2b1a"/>
+          </linearGradient>
+          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2cd7e"/><stop offset=".55" stop-color="#b9822e"/><stop offset="1" stop-color="#77501c"/>
+          </linearGradient>
+          <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-opacity=".35"/></filter>
+        </defs>
+
+        <rect width="1280" height="620" fill="url(#wall)"/>
+        <path d="M0 470 L1280 470 L1280 620 L0 620Z" fill="#142a33"/>
+        <path d="M0 470 L1280 470 L1130 620 L120 620Z" fill="#1d3a42"/>
+        <g stroke="#0d2029" stroke-width="3" opacity=".55">
+          <path d="M160 620 L390 470M430 620 L560 470M760 620 L760 470M1080 620 L940 470"/>
+          <path d="M55 545 L1215 545M0 470 L1280 470"/>
+        </g>
+        <g opacity=".16" fill="#dff6ff"><ellipse cx="250" cy="565" rx="180" ry="18"/><ellipse cx="760" cy="590" rx="260" ry="20"/><ellipse cx="1080" cy="540" rx="130" ry="14"/></g>
+
+        <!-- Arched harbour window: the clue is literally in plain sight. -->
+        <g id="windowArt" filter="url(#softShadow)">
+          <path d="M82 392 V150 Q82 58 205 58 Q328 58 328 150 V392Z" fill="#0d2029"/>
+          <path d="M98 378 V154 Q98 76 205 76 Q312 76 312 154 V378Z" fill="url(#dawn)"/>
+          <circle cx="252" cy="150" r="34" fill="#ffe3a1"/>
+          <path d="M98 300 Q150 272 205 300 T312 300 V378 H98Z" fill="#24515f"/>
+          <path d="M98 330 Q150 306 205 330 T312 330" fill="none" stroke="#bfe9ef" stroke-width="5" opacity=".7"/>
+          <path d="M205 76 V378M98 205 H312M98 292 H312" stroke="#102a35" stroke-width="10"/>
+          <g fill="#102a35"><path d="M132 142 q18-18 36 0 q-18-5-36 0M190 118 q16-15 32 0 q-16-4-32 0"/></g>
+          <path d="M142 378 L176 252 L238 252 L272 378Z" fill="#102a35" opacity=".38"/>
+        </g>
+
+        <!-- Departure board -->
+        <g id="boardArt" filter="url(#softShadow)">
+          <rect x="386" y="72" width="330" height="178" rx="12" fill="#0b1c24" stroke="#c99a4a" stroke-width="5"/>
+          <text x="551" y="106" text-anchor="middle" class="svgTitle">DEPARTURES</text>
+          <line x1="410" y1="122" x2="692" y2="122" stroke="#c99a4a" stroke-width="2"/>
+          <g class="boardRows">
+            <text x="424" y="158">🕊  GULL</text><text id="boardGull" x="668" y="158" text-anchor="end">—</text>
+            <text x="424" y="196">🔔  BELL</text><text id="boardBell" x="668" y="196" text-anchor="end">—</text>
+            <text x="424" y="234">🌊  WAVE</text><text id="boardWave" x="668" y="234" text-anchor="end">—</text>
+          </g>
+          <circle id="boardLight" cx="688" cy="92" r="7" fill="#5b3a24"/>
+        </g>
+
+        <!-- Poster with the symbol order -->
+        <g id="posterArt" transform="rotate(-2 805 165)" filter="url(#softShadow)">
+          <rect x="742" y="72" width="126" height="190" rx="4" fill="#e8d7ae"/>
+          <rect x="754" y="86" width="102" height="112" fill="#315f6d"/>
+          <circle cx="805" cy="116" r="20" fill="#f6c177"/>
+          <path d="M760 176 Q782 154 805 176 T850 176" fill="none" stroke="#dff6ff" stroke-width="6"/>
+          <text x="805" y="222" text-anchor="middle" class="posterText">RIDE THE</text>
+          <text x="805" y="244" text-anchor="middle" class="posterText big">FIRST TIDE</text>
+          <text x="805" y="262" text-anchor="middle" class="posterSmall">gull · bell · wave</text>
+        </g>
+
+        <!-- Wall clock -->
+        <g id="clockArt" filter="url(#softShadow)">
+          <circle cx="930" cy="132" r="58" fill="#e8d7ae" stroke="#6b4423" stroke-width="10"/>
+          <g stroke="#294653" stroke-width="4"><path d="M930 86v12M930 166v12M884 132h12M964 132h12"/></g>
+          <path d="M930 132 L930 96M930 132 L962 150" stroke="#18313d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="930" cy="132" r="7" fill="#b9822e"/>
+        </g>
+
+        <!-- Desk and symbol drawer -->
+        <g id="deskArt" filter="url(#softShadow)">
+          <rect x="62" y="390" width="350" height="34" rx="6" fill="url(#wood)"/>
+          <rect x="84" y="424" width="306" height="118" fill="#5d3820"/>
+          <rect x="104" y="442" width="266" height="78" rx="8" fill="#744522" stroke="#2f1c10" stroke-width="4"/>
+          <g id="drawerDials" font-size="30" text-anchor="middle">
+            <circle cx="166" cy="481" r="27" fill="#102a35" stroke="url(#brass)" stroke-width="5"/><text id="dial0" x="166" y="492">🌙</text>
+            <circle cx="237" cy="481" r="27" fill="#102a35" stroke="url(#brass)" stroke-width="5"/><text id="dial1" x="237" y="492">⭐</text>
+            <circle cx="308" cy="481" r="27" fill="#102a35" stroke="url(#brass)" stroke-width="5"/><text id="dial2" x="308" y="492">🌙</text>
+          </g>
+          <rect id="drawerGlow" x="104" y="442" width="266" height="78" rx="8" fill="#ffe7a8" opacity="0"/>
+          <path d="M112 390 l28-58 h54 l24 58Z" fill="#102a35"/>
+          <path d="M132 332 h62 l-12-28 h-38Z" fill="url(#brass)"/>
+          <circle cx="163" cy="310" r="72" fill="url(#lampGlow)"/>
+          <rect x="252" y="366" width="104" height="24" rx="3" fill="#e8d7ae" transform="rotate(-4 304 378)"/>
+          <text x="304" y="383" text-anchor="middle" class="ticketText">LAST FERRY</text>
+        </g>
+
+        <!-- Fuse panel -->
+        <g id="panelArt" filter="url(#softShadow)">
+          <rect x="452" y="292" width="118" height="150" rx="10" fill="#243b46" stroke="#8fa6ad" stroke-width="4"/>
+          <text x="511" y="322" text-anchor="middle" class="panelText">POWER</text>
+          <rect x="482" y="340" width="58" height="62" rx="8" fill="#0b1c24"/>
+          <rect id="fuseSlot" x="498" y="350" width="26" height="42" rx="12" fill="#3a2a1c" stroke="#c99a4a" stroke-width="3"/>
+          <circle id="powerLight" cx="511" cy="424" r="8" fill="#63351f"/>
+        </g>
+
+        <!-- Keypad safe -->
+        <g id="safeArt" filter="url(#softShadow)">
+          <rect x="610" y="300" width="190" height="242" rx="18" fill="#243b46" stroke="#8fa6ad" stroke-width="5"/>
+          <rect id="safeDoor" x="630" y="320" width="150" height="202" rx="12" fill="#31515f" stroke="#101f28" stroke-width="4"/>
+          <rect x="650" y="338" width="110" height="34" rx="6" fill="#0b1c24"/>
+          <text id="safeDisplay" x="705" y="363" text-anchor="middle" class="safeDisplay">· · ·</text>
+          <g fill="#e8d7ae" font-size="19" text-anchor="middle" font-weight="700">
+            <circle cx="668" cy="402" r="17"/><circle cx="705" cy="402" r="17"/><circle cx="742" cy="402" r="17"/>
+            <circle cx="668" cy="446" r="17"/><circle cx="705" cy="446" r="17"/><circle cx="742" cy="446" r="17"/>
+            <circle cx="668" cy="490" r="17"/><circle cx="705" cy="490" r="17"/><circle cx="742" cy="490" r="17"/>
+            <text x="668" y="409" fill="#18313d">1</text><text x="705" y="409" fill="#18313d">2</text><text x="742" y="409" fill="#18313d">3</text>
+            <text x="668" y="453" fill="#18313d">4</text><text x="705" y="453" fill="#18313d">5</text><text x="742" y="453" fill="#18313d">6</text>
+            <text x="668" y="497" fill="#18313d">7</text><text x="705" y="497" fill="#18313d">8</text><text x="742" y="497" fill="#18313d">9</text>
+          </g>
+        </g>
+
+        <!-- Sluice winch -->
+        <g id="winchArt" filter="url(#softShadow)">
+          <rect x="838" y="386" width="118" height="156" rx="12" fill="#243b46" stroke="#8fa6ad" stroke-width="4"/>
+          <circle cx="897" cy="452" r="43" fill="#102a35" stroke="url(#brass)" stroke-width="9"/>
+          <g id="winchSpokes" stroke="#c99a4a" stroke-width="8" stroke-linecap="round">
+            <path d="M897 452 L897 414M897 452 L930 471M897 452 L864 471"/>
+          </g>
+          <circle cx="897" cy="452" r="12" fill="#e8d7ae"/>
+          <text x="897" y="526" text-anchor="middle" class="panelText">SLUICE</text>
+        </g>
+
+        <!-- Padlocked exit door -->
+        <g id="doorArt" filter="url(#softShadow)">
+          <rect x="1012" y="82" width="210" height="460" rx="8" fill="#0d2029"/>
+          <g id="doorLeaf">
+            <rect x="1030" y="100" width="174" height="442" rx="5" fill="url(#wood)"/>
+            <rect x="1052" y="126" width="130" height="132" rx="4" fill="#315f6d" stroke="#2f1c10" stroke-width="5"/>
+            <path d="M1052 224 Q1085 196 1117 224 T1182 224" fill="none" stroke="#dff6ff" stroke-width="6" opacity=".75"/>
+            <rect x="1052" y="292" width="130" height="196" rx="4" fill="#65401f" stroke="#2f1c10" stroke-width="5"/>
+            <circle cx="1062" cy="352" r="13" fill="url(#brass)"/>
+          </g>
+          <g id="padlock">
+            <path d="M1088 326 v-24 a29 29 0 0 1 58 0 v24" fill="none" stroke="#c7d2d6" stroke-width="13"/>
+            <rect x="1072" y="322" width="90" height="76" rx="14" fill="url(#brass)" stroke="#5d3c12" stroke-width="4"/>
+            <circle cx="1117" cy="354" r="11" fill="#2f1c10"/><rect x="1111" y="354" width="12" height="24" rx="6" fill="#2f1c10"/>
+          </g>
+          <text x="1117" y="66" text-anchor="middle" class="exitText">EXIT</text>
+        </g>
+
+        <g id="rain" stroke="#dff6ff" stroke-width="2" opacity=".28"></g>
+        <rect id="dawnWash" width="1280" height="620" fill="#f6c177" opacity="0"/>
+      </svg>
+
+      <div id="hotspots" aria-label="Things you can examine">
+        <button class="hotspot" data-action="window" style="--x:16%;--y:36%"><span>Window</span></button>
+        <button class="hotspot" data-action="board" style="--x:43%;--y:26%"><span>Departure board</span></button>
+        <button class="hotspot" data-action="poster" style="--x:63%;--y:27%"><span>Poster</span></button>
+        <button class="hotspot" data-action="drawer" style="--x:18.5%;--y:77%"><span>Symbol drawer</span></button>
+        <button class="hotspot" data-action="panel" style="--x:40%;--y:59%"><span>Fuse panel</span></button>
+        <button class="hotspot" data-action="safe" style="--x:55%;--y:68%"><span>Keypad safe</span></button>
+        <button class="hotspot" data-action="winch" style="--x:70%;--y:74%"><span>Sluice winch</span></button>
+        <button class="hotspot" data-action="door" style="--x:87%;--y:52%"><span>Padlocked door</span></button>
+      </div>
+
+      <div id="message" role="status" aria-live="polite">Rain ticks against the glass. The drawer, safe and door are all locked.</div>
+
+      <section id="panel" hidden aria-modal="true" role="dialog" aria-labelledby="panelTitle">
+        <button id="panelClose" aria-label="Close panel">×</button>
+        <p id="panelKicker"></p>
+        <h2 id="panelTitle"></h2>
+        <div id="panelBody"></div>
+      </section>
+
+      <section id="ending" hidden aria-modal="true" role="dialog" aria-labelledby="endingTitle">
+        <p class="eyebrow">THE BELL RINGS ONCE</p>
+        <h2 id="endingTitle">You caught the first tide.</h2>
+        <p id="endingText"></p>
+        <button id="playAgain" class="primary">Play again</button>
+      </section>
+    </section>
+
+    <footer id="inventoryBar">
+      <div class="inventoryLabel"><strong>Inventory</strong><span>Select an item, then use it · H hint · Esc close</span></div>
+      <div id="inventory" aria-label="Inventory"></div>
+      <button id="hintButton">Hint</button>
+      <button id="soundButton" aria-pressed="true">Sound on</button>
+    </footer>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
